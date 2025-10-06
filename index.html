@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Pest Management Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .image-feed img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px; /* Adds space between buttons */
+        }
+        .controls button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .controls button:hover {
+            background-color: #45a049;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                padding: 15px;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Pest Management Dashboard</h1>
+    <p>Real-time Monitoring and Control</p>
+</header>
+
+<div class="container">
+    <!-- Real-Time Data -->
+    <div class="card">
+        <h2>Real-Time Data</h2>
+        <p>Pest Activity: <strong id="pest-activity">High</strong></p>
+        <p>Chlorophyll Index: <strong>35 (Low)</strong></p>
+    </div>
+
+    <!-- Image Feed -->
+    <div class="card image-feed">
+        <h2>Live Camera Feed</h2>
+        <img src="i.jpg" alt="Live Feed">
+    </div>
+
+    <!-- Controls -->
+    <div class="card controls">
+        <h2>Controls</h2>
+        <button onclick="sprayPesticides()">Activate Sprayer</button>
+        <button>Reset Sensors</button>
+    </div>
+</div>
+
+<footer>
+    <p>Pest Management System</p>
+</footer>
+
+<script>
+    // Simulated function to check pest activity and alert the user
+    function checkPestActivity() {
+        const pestActivity = document.getElementById("pest-activity").innerText;
+        if (pestActivity === "High") {
+            alert("Warning: Pest activity is high! Please spray pesticides immediately.");
+        }
+    }
+
+    // Function triggered when "Activate Sprayer" is clicked
+    function sprayPesticides() {
+        alert("Sprayer activated! Pesticides are being sprayed.");
+    }
+
+    // Check pest activity on page load
+    window.onload = checkPestActivity;
+</script>
+
+</body>
+</html>
